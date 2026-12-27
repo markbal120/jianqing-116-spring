@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>丁未紅羊年・建青新春活動大會｜即時報名現況</title>
+  <style>
+    :root {
+      --red: #C62828;
+      --red-bright: #E53935;
+      --red-deep: #8E1B1B;
+      --orange: #F57C00;
+      --gold: #F5B041;
+      --gold-light: #FFF1CC;
+      --bg: #FFF7EC;
+      --card: #FFFFFF;
+      --text: #32241F;
+      --muted: #78645B;
+      --border: #F0DAC4;
+      --perf: #2D5DA1;
+      --perf-bg: #EBF2FC;
+      --venue: #1D7A52;
+      --venue-bg: #E8F7F0;
+      --hq: #7E22CE;
+      --hq-bg: #F3E8FF;
+      --success: #166534;
+      --success-bg: #EAF8F0;
+      --error: #991B1B;
+      --error-bg: #FEEFEF;
+      --radius: 18px;
+      --shadow: 0 6px 20px rgba(173, 45, 36, 0.08);
+      --shadow-hover: 0 10px 26px rgba(173, 45, 36, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(rgba(229, 57, 53, 0.07) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(245, 176, 65, 0.12) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 56px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #B71C1C 0%, #D93829 52%, #E65100 100%);
+      color: #fff;
+      padding: 28px 18px 46px;
+      text-align: center;
+      border-bottom: 5px solid #FFD166;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(255, 214, 102, 0.25), transparent 70%);
+      top: -80px; right: -60px;
+    }
+    .hero::after {
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 70%);
+      bottom: -90px; left: -50px;
+    }
+    .hero-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .ram-mascot {
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 12px rgba(90, 12, 12, 0.28));
+      animation: floatY 3.2s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .hero-title-group {
+      text-align: left;
+    }
+    @media (max-width: 600px) {
+      .hero-title-group { text-align: center; }
+    }
+    .year-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 232, 163, 0.22);
+      border: 1.5px solid rgba(255, 224, 130, 0.8);
+      color: #FFF4CC;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(24px, 4.8vw, 40px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-shadow: 0 3px 10px rgba(90, 10, 10, 0.25);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 20px;
+      font-size: 14.5px;
+      color: #FFF5E1;
+      margin-top: 12px;
+    }
+    .hero-meta a {
+      color: #FFE49E;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+    .status-pill.open { background: #FFF8E1; color: #9A3412; }
+    .status-pill.closed { background: #3A2521; color: #FFD9D9; }
+    .jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: #FFD166;
+      color: #6B1A00;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(90, 20, 0, 0.2);
+      transition: transform 0.15s ease;
+    }
+    .jump-btn:hover { transform: translateY(-2px); }
+
+    /* Container */
+    .container {
+      max-width: 1060px;
+      margin: -24px auto 0;
+      padding: 0 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Preview Notice (only shown outside GAS) */
+    .preview-banner {
+      display: none;
+      background: #2E2420;
+      color: #FFE7A8;
+      font-size: 13px;
+      padding: 8px 16px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* KPI Summary Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px 12px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card.highlight {
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFF1D6 100%);
+      border-color: #F2BA52;
+    }
+    .stat-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .stat-value {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1.15;
+      margin: 4px 0 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-card.perf .stat-value { color: var(--perf); }
+    .stat-card.venue .stat-value { color: var(--venue); }
+    .stat-card.hq .stat-value { color: var(--hq); }
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Notice strip */
+    .notice-bar {
+      background: var(--gold-light);
+      border: 1.5px solid #F2D08B;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      color: #6B4211;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+    .section-header {
+      padding: 16px 20px;
+      background: linear-gradient(90deg, #FFF9F0 0%, #FFFDFB 100%);
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--red-deep);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-body {
+      padding: 18px 20px;
+    }
+
+    /* Filter Pills */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--orange); color: var(--red); }
+    .pill.active {
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 3px 10px rgba(217, 56, 41, 0.25);
+    }
+
+    /* Cute Unit Card Wall */
+    .unit-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .unit-card {
+      background: #FFFCF7;
+      border: 2px solid #F3E0CC;
+      border-radius: 16px;
+      padding: 14px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .unit-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: #F2A94C;
+    }
+    .unit-card.reported {
+      background: #FFFFFF;
+      border-color: #F0B6AC;
+    }
+    .unit-card.perf {
+      border-color: #C7DBF7;
+      background: #FAFCFF;
+    }
+    .unit-card.venue {
+      border-color: #B9E4CF;
+      background: #F7FDF9;
+    }
+    .unit-card.hq {
+      border-color: #D8B4FE;
+      background: #FAF5FF;
+    }
+    .unit-card-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .cat-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FDECEA;
+      color: var(--red);
+    }
+    .cat-badge.perf { background: var(--perf-bg); color: var(--perf); }
+    .cat-badge.venue { background: var(--venue-bg); color: var(--venue); }
+    .cat-badge.hq { background: var(--hq-bg); color: var(--hq); }
+    .bind-chip {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .unit-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 2px 0 8px;
+    }
+    .unit-count-circle {
+      min-width: 78px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 8px;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 3px;
+    }
+    .unit-count-circle .unit-suffix {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .unit-count-circle.nonzero {
+      background: linear-gradient(135deg, #E53935, #F57C00);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(229, 57, 53, 0.24);
+    }
+    .unit-count-circle.nonzero.perf {
+      background: linear-gradient(135deg, #2D5DA1, #4A89DC);
+      box-shadow: 0 4px 10px rgba(45, 93, 161, 0.22);
+    }
+    .unit-count-circle.nonzero.venue {
+      background: linear-gradient(135deg, #1D7A52, #38A169);
+      box-shadow: 0 4px 10px rgba(29, 122, 82, 0.22);
+    }
+    .unit-count-circle.nonzero.hq {
+      background: linear-gradient(135deg, #7E22CE, #A855F7);
+      box-shadow: 0 4px 10px rgba(126, 34, 206, 0.22);
+    }
+    .unit-count-circle.zero {
+      background: #F4ECE4;
+      color: #A08F84;
+    }
+    .unit-editor {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .unit-editor.empty {
+      color: #A8988E;
+      font-weight: 500;
+    }
+    .unit-time {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .wall-tip {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 12px;
+      text-align: right;
+    }
+
+    /* Form Controls */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 2px solid var(--border);
+      background: #FFF9F0;
+      color: var(--text);
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 56, 41, 0.22);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    select, input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #DFC9B4;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    select:focus, input:focus {
+      outline: none;
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.14);
+    }
+    .inline-row {
+      display: flex;
+      gap: 8px;
+    }
+    .inline-row input { flex: 1; }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s, opacity 0.15s;
+      white-space: nowrap;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(198, 40, 40, 0.22);
+    }
+    .btn-gold {
+      background: #F59E0B;
+      color: #fff;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--red);
+      border: 1.5px solid var(--red);
+    }
+    .helper-text {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .alert {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 14px;
+      display: none;
+    }
+    .alert.show { display: block; }
+    .alert.success { background: var(--success-bg); color: var(--success); border: 1.5px solid #B6DFC7; }
+    .alert.error { background: var(--error-bg); color: var(--error); border: 1.5px solid #F3B8B8; }
+
+    /* Schedule Table */
+    .table-wrap { overflow-x: auto; }
+    .schedule-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    .schedule-table th, .schedule-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #F3E5D6;
+    }
+    .schedule-table th {
+      background: #FFF6E8;
+      color: #7A4B19;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .schedule-table td:first-child {
+      font-weight: 800;
+      color: var(--red);
+      white-space: nowrap;
+      width: 125px;
+    }
+    .schedule-table td:last-child {
+      white-space: nowrap;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .schedule-table tr:nth-child(even) td {
+      background: #FFFCF8;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 24px;
+      padding: 0 16px;
+    }
+    .footer strong { color: var(--red-deep); }
+
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .unit-wall { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .unit-name { font-size: 16px; }
+      .unit-count-circle { font-size: 20px; min-width: 68px; padding: 5px 10px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .inline-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-banner" id="previewBanner">
+    🎨 目前為「視覺預覽模式」（示範資料）；部署至 Google Apps Script 後即會自動連動 Google Sheet 即時資料。
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-brand">
+        <!-- 可愛幾何風「丁未紅羊」吉祥物徽章 -->
+        <svg class="ram-mascot" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="丁未紅羊吉祥物">
+          <circle cx="60" cy="60" r="56" fill="#FFF3D6" stroke="#FFD166" stroke-width="5"/>
+          <!-- 金色捲角 -->
+          <path d="M35 47 C16 40, 14 19, 34 19 C43 19, 45 28, 39 33" fill="none" stroke="#E09F1F" stroke-width="9" stroke-linecap="round"/>
+          <path d="M85 47 C104 40, 106 19, 86 19 C77 19, 75 28, 81 33" fill="none" stroke="#E09F1F" stroke-width="9" stroke-linecap="round"/>
+          <!-- 紅羊蓬鬆頭毛 -->
+          <circle cx="42" cy="40" r="14" fill="#D93829"/>
+          <circle cx="60" cy="34" r="16" fill="#E53935"/>
+          <circle cx="78" cy="40" r="14" fill="#D93829"/>
+          <circle cx="34" cy="54" r="11" fill="#C62828"/>
+          <circle cx="86" cy="54" r="11" fill="#C62828"/>
+          <!-- 臉龐 -->
+          <ellipse cx="60" cy="66" rx="28" ry="25" fill="#FFE7D1"/>
+          <!-- 腮紅 -->
+          <ellipse cx="43" cy="70" rx="5.5" ry="3.5" fill="#FF8A80" opacity="0.7"/>
+          <ellipse cx="77" cy="70" rx="5.5" ry="3.5" fill="#FF8A80" opacity="0.7"/>
+          <!-- 微笑眼睛 -->
+          <path d="M45 61 Q49 55 53 61" fill="none" stroke="#4A2511" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M67 61 Q71 55 75 61" fill="none" stroke="#4A2511" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- 鼻子與笑臉 -->
+          <path d="M56 71 L64 71 L60 76 Z" fill="#C62828"/>
+          <path d="M53 79 Q60 85 67 79" fill="none" stroke="#4A2511" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- 新春小領結 -->
+          <path d="M48 93 L60 97 L48 103 Z" fill="#E53935"/>
+          <path d="M72 93 L60 97 L72 103 Z" fill="#E53935"/>
+          <circle cx="60" cy="97" r="4" fill="#FFD166"/>
+        </svg>
+
+        <div class="hero-title-group">
+          <div class="year-chip">🔥 丁未紅羊年・新春嘉年華</div>
+          <h1 id="eventTitle">丁未年建青新春活動大會</h1>
+        </div>
+      </div>
+
+      <div class="hero-meta">
+        <span>📅 <strong id="eventDate">116 年 2 月 14 日（星期日）</strong></span>
+        <span>📍 <strong id="eventLocation">崇華雙語學校</strong>（<a href="https://www.google.com/maps/search/?api=1&query=90841+屏東縣長治鄉新興路38號" target="_blank" rel="noopener">90841 屏東縣長治鄉新興路38號</a>）</span>
+      </div>
+
+      <div class="hero-actions">
+        <div class="status-pill open" id="statusPill">載入中...</div>
+        <a href="#actionSection" class="jump-btn">✍️ 負責人綁定／填報人數</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 頂部即時總覽 -->
+    <section class="stats-grid">
+      <div class="stat-card highlight">
+        <div class="stat-label">🎉 全體總報名人數</div>
+        <div class="stat-value" id="grandTotal">--</div>
+        <div class="stat-sub" id="reportedInfo">共 24 個單位</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">🏮 19 德合計</div>
+        <div class="stat-value" id="catDeTotal">--</div>
+        <div class="stat-sub">德別單位</div>
+      </div>
+      <div class="stat-card perf">
+        <div class="stat-label">🎻 表演單位合計</div>
+        <div class="stat-value" id="catPerfTotal">--</div>
+        <div class="stat-sub">聖樂・合唱・交響</div>
+      </div>
+      <div class="stat-card venue">
+        <div class="stat-label">🏫 場地單位</div>
+        <div class="stat-value" id="catVenueTotal">--</div>
+        <div class="stat-sub">崇華雙語學校</div>
+      </div>
+      <div class="stat-card hq">
+        <div class="stat-label">🏅 班本部</div>
+        <div class="stat-value" id="catHqTotal">--</div>
+        <div class="stat-sub">建青班本部</div>
+      </div>
+    </section>
+
+    <div class="notice-bar">
+      <span>📌 <strong>貼心提醒：</strong>餐點與交通皆由各單位自行安排。報名截止：<strong>116 年 1 月 31 日 23:59</strong>（截止後自動轉為純瀏覽）。</span>
+      <span id="lastFetched" style="font-size:12px; font-weight:700;">尚未同步</span>
+    </div>
+
+    <!-- 各單位報名人數：可愛卡片牆（置頂！） -->
+    <section class="section-card" id="wallSection">
+      <div class="section-header">
+        <h2 class="section-title">🐑 各單位即時報名人數牆</h2>
+        <div class="filter-pills">
+          <button type="button" class="pill active" onclick="setFilter('ALL', this)">全部 (24)</button>
+          <button type="button" class="pill" onclick="setFilter('德別', this)">19 德</button>
+          <button type="button" class="pill" onclick="setFilter('表演單位', this)">表演單位 (3)</button>
+          <button type="button" class="pill" onclick="setFilter('場地所有人', this)">場地單位 (1)</button>
+          <button type="button" class="pill" onclick="setFilter('班本部', this)">班本部 (1)</button>
+          <button type="button" class="btn btn-outline" style="padding:5px 12px; font-size:13px;" onclick="loadData()">🔄 重新整理</button>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="unit-wall" id="unitWall">
+          <div style="grid-column: 1 / -1; text-align:center; padding:32px; color:#8A7C73;">資料載入中...</div>
+        </div>
+        <div class="wall-tip">💡 小技巧：點擊任一單位卡片，會自動捲動到下方表單並幫你選好該單位！</div>
+      </div>
+    </section>
+
+    <!-- 負責人綁定與報名表單（卡片牆下方） -->
+    <section class="section-card" id="actionSection">
+      <div class="section-header">
+        <h2 class="section-title">✍️ 負責人專區（綁定 Email / 填報修改人數）</h2>
+        <span class="helper-text">每單位至多綁定 2 組 Email</span>
+      </div>
+      <div class="section-body">
+        <div id="closedBanner" class="alert error" style="margin-top:0;">
+          報名已於 116 年 1 月 31 日 23:59 截止，目前為純瀏覽模式。如需異動人數，請直接聯繫建青班本部副輔導長 陳致瑋。
+        </div>
+
+        <div id="formContainer">
+          <div class="tabs">
+            <button type="button" class="tab-btn active" data-tab="update" onclick="switchTab('update')">填報／修改報名人數</button>
+            <button type="button" class="tab-btn" data-tab="bind" onclick="switchTab('bind')">首次綁定 Email</button>
+          </div>
+
+          <!-- Tab 1: 填報 / 修改人數 -->
+          <form id="updateForm" onsubmit="return handleUpdateSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="uUnit">選擇單位／德別</label>
+                <select id="uUnit" required>
+                  <option value="">載入中...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="uCount">最新報名總人數</label>
+                <input type="number" id="uCount" min="0" step="1" placeholder="請輸入總人數（0 以上整數）" required>
+              </div>
+              <div class="form-group full">
+                <label for="uEmail">已綁定的負責人 Email</label>
+                <div class="inline-row">
+                  <input type="email" id="uEmail" placeholder="example@gmail.com" required>
+                  <button type="button" class="btn btn-gold" id="uSendOtpBtn" onclick="sendOtp('UPDATE')">寄送驗證碼</button>
+                </div>
+                <div class="helper-text">系統將寄送 6 碼驗證碼至此 Email，驗證通過後才會更新人數並寄送確認信（副本給管理員）。</div>
+              </div>
+              <div class="form-group full">
+                <label for="uOtp">Email 6 碼驗證碼</label>
+                <div class="inline-row">
+                  <input type="text" id="uOtp" maxlength="6" pattern="\d{6}" placeholder="請輸入信箱收到的 6 碼數字" required>
+                  <button type="submit" class="btn btn-primary" id="uSubmitBtn">確認更新人數</button>
+                </div>
+              </div>
+            </div>
+            <div id="updateAlert" class="alert"></div>
+          </form>
+
+          <!-- Tab 2: 首次綁定 Email -->
+          <form id="bindForm" style="display:none;" onsubmit="return handleBindSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bUnit">選擇單位／德別</label>
+                <select id="bUnit" required>
+                  <option value="">載入中...</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bName">負責人姓名／稱謂（公開顯示於卡片上）</label>
+                <input type="text" id="bName" placeholder="例如：王小明 或 陳主任" required>
+              </div>
+              <div class="form-group full">
+                <label for="bEmail">欲綁定的 Email（完整 Email 僅管理員後台可見）</label>
+                <div class="inline-row">
+                  <input type="email" id="bEmail" placeholder="example@gmail.com" required>
+                  <button type="button" class="btn btn-gold" id="bSendOtpBtn" onclick="sendOtp('BIND')">寄送驗證碼</button>
+                </div>
+                <div class="helper-text">每個單位至多可綁定 2 組 Email；如需更換或解除綁定，請聯繫管理員。</div>
+              </div>
+              <div class="form-group full">
+                <label for="bOtp">Email 6 碼驗證碼</label>
+                <div class="inline-row">
+                  <input type="text" id="bOtp" maxlength="6" pattern="\d{6}" placeholder="請輸入信箱收到的 6 碼數字" required>
+                  <button type="submit" class="btn btn-primary" id="bSubmitBtn">確認完成綁定</button>
+                </div>
+              </div>
+            </div>
+            <div id="bindAlert" class="alert"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 活動流程表 -->
+    <section class="section-card">
+      <div class="section-header">
+        <h2 class="section-title">🗓️ 活動流程表</h2>
+        <span class="helper-text">116 年 2 月 14 日｜崇華雙語學校</span>
+      </div>
+      <div class="table-wrap">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>時間</th>
+              <th>項目</th>
+              <th>地點</th>
+            </tr>
+          </thead>
+          <tbody id="scheduleTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>活動聯絡人：<strong>建青班本部副輔導長 陳致瑋</strong></p>
+    <p>崇華雙語學校｜90841 屏東縣長治鄉新興路38號</p>
+  </footer>
+
+  <script>
+    const isGasEnv = (typeof google !== 'undefined' && google.script && google.script.run);
+    let appState = null;
+    let currentFilter = 'ALL';
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showAlert(id, msg, type) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = 'alert show ' + (type === 'success' ? 'success' : 'error');
+    }
+
+    function clearAlert(id) {
+      const el = document.getElementById(id);
+      el.className = 'alert';
+      el.textContent = '';
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      document.getElementById('updateForm').style.display = tab === 'update' ? 'block' : 'none';
+      document.getElementById('bindForm').style.display = tab === 'bind' ? 'block' : 'none';
+      clearAlert('updateAlert');
+      clearAlert('bindAlert');
+    }
+
+    function setFilter(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderWall();
+    }
+
+    function selectUnitFromCard(unitName) {
+      if (!appState || appState.config.isClosed) return;
+      const uSelect = document.getElementById('uUnit');
+      const bSelect = document.getElementById('bUnit');
+      uSelect.value = unitName;
+      if (bSelect.querySelector(`option[value="${CSS.escape(unitName)}"]:not(:disabled)`)) {
+        bSelect.value = unitName;
+      }
+      document.getElementById('actionSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function populateSelects() {
+      if (!appState) return;
+      const uSelect = document.getElementById('uUnit');
+      const bSelect = document.getElementById('bUnit');
+      const prevU = uSelect.value;
+      const prevB = bSelect.value;
+
+      const makeOptions = (isBind) => {
+        let html = '<option value="">請選擇單位／德別...</option>';
+        const groups = ['德別', '表演單位', '場地所有人', '班本部'];
+        groups.forEach(g => {
+          const items = appState.units.filter(u => u.category === g);
+          if (!items.length) return;
+          html += `<optgroup label="${escapeHtml(g)}">`;
+          items.forEach(u => {
+            const label = isBind
+              ? `${u.name}（已綁 ${u.boundCount}/${appState.config.maxEmailsPerUnit}）`
+              : `${u.name}（目前 ${u.count} 人）`;
+            const disabled = isBind && !u.canBindMore ? 'disabled' : '';
+            html += `<option value="${escapeHtml(u.name)}" ${disabled}>${escapeHtml(label)}</option>`;
+          });
+          html += '</optgroup>';
+        });
+        return html;
+      };
+
+      uSelect.innerHTML = makeOptions(false);
+      bSelect.innerHTML = makeOptions(true);
+      if (prevU) uSelect.value = prevU;
+      if (prevB) bSelect.value = prevB;
+    }
+
+    function renderWall() {
+      if (!appState) return;
+      const wall = document.getElementById('unitWall');
+      const list = currentFilter === 'ALL'
+        ? appState.units
+        : appState.units.filter(u => u.category === currentFilter);
+
+      if (!list.length) {
+        wall.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:24px;">目前無資料</div>';
+        return;
+      }
+
+      const maxB = appState.config.maxEmailsPerUnit;
+      wall.innerHTML = list.map(u => {
+        const isPerf = u.category === '表演單位';
+        const isVenue = u.category === '場地所有人';
+        const isHq = u.category === '班本部';
+        const typeCls = isPerf ? 'perf' : (isVenue ? 'venue' : (isHq ? 'hq' : ''));
+        const reportedCls = u.count > 0 ? 'reported' : '';
+        const badgeLabel = isPerf ? '表演單位' : (isVenue ? '場地單位' : (isHq ? '班本部' : '德別'));
+        const circleCls = u.count > 0 ? `nonzero ${typeCls}` : 'zero';
+        const editorHtml = u.lastEditor
+          ? `<div class="unit-editor" title="${escapeHtml(u.lastEditor)}">更新：${escapeHtml(u.lastEditor)}</div>`
+          : `<div class="unit-editor empty">尚未填報</div>`;
+        const timeHtml = u.lastUpdated
+          ? `<div class="unit-time">${escapeHtml(u.lastUpdated)}</div>`
+          : `<div class="unit-time">待負責人回報</div>`;
+
+        return `
+          <div class="unit-card ${typeCls} ${reportedCls}" onclick="selectUnitFromCard('${escapeHtml(u.name).replace(/'/g, "\\'")}')">
+            <div class="unit-card-top">
+              <span class="cat-badge ${typeCls}">${badgeLabel}</span>
+              <span class="bind-chip">綁 ${u.boundCount}/${maxB}</span>
+            </div>
+            <div class="unit-name">${escapeHtml(u.name)}</div>
+            <div class="unit-count-circle ${circleCls}">
+              ${u.count}<span class="unit-suffix">人</span>
+            </div>
+            ${editorHtml}
+            ${timeHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSchedule() {
+      if (!appState || !appState.schedule) return;
+      const tbody = document.getElementById('scheduleTableBody');
+      tbody.innerHTML = appState.schedule.map(s => `
+        <tr>
+          <td>${escapeHtml(s.time)}</td>
+          <td>${escapeHtml(s.item)}</td>
+          <td>${escapeHtml(s.place || '—')}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderAll(data) {
+      appState = data;
+      document.getElementById('eventTitle').textContent = data.config.eventName;
+      document.getElementById('eventDate').textContent = data.config.eventDateText;
+      document.getElementById('eventLocation').textContent = data.config.eventLocation;
+
+      document.getElementById('grandTotal').textContent = data.summary.grandTotal;
+      document.getElementById('reportedInfo').textContent = `已回報 ${data.summary.reportedCount} / ${data.summary.totalUnits} 單位`;
+      document.getElementById('catDeTotal').textContent = data.summary.categoryTotals['德別'] || 0;
+      document.getElementById('catPerfTotal').textContent = data.summary.categoryTotals['表演單位'] || 0;
+      document.getElementById('catVenueTotal').textContent = data.summary.categoryTotals['場地所有人'] || 0;
+      document.getElementById('catHqTotal').textContent = data.summary.categoryTotals['班本部'] || 0;
+      document.getElementById('lastFetched').textContent = `最後同步：${data.summary.fetchedAt}`;
+
+      const pill = document.getElementById('statusPill');
+      const closedBanner = document.getElementById('closedBanner');
+      const formContainer = document.getElementById('formContainer');
+      if (data.config.isClosed) {
+        pill.className = 'status-pill closed';
+        pill.textContent = '報名已截止（純瀏覽模式）';
+        closedBanner.classList.add('show');
+        formContainer.style.display = 'none';
+      } else {
+        pill.className = 'status-pill open';
+        pill.textContent = `開放報名中｜截止：${data.config.deadlineText}`;
+        closedBanner.classList.remove('show');
+        formContainer.style.display = 'block';
+      }
+
+      populateSelects();
+      renderWall();
+      renderSchedule();
+    }
+
+    function getMockPreviewData() {
+      const sampleCounts = {
+        '恕德': [38, '林班主任', '2026-12-27 19:20', 2],
+        '仁德': [42, '陳主任', '2026-12-27 20:05', 1],
+        '忠德': [26, '黃小明', '2026-12-26 18:10', 1],
+        '妙德': [0, '', '', 0],
+        '義德': [31, '張副手', '2026-12-27 16:40', 2],
+        '信德': [18, '吳主任', '2026-12-25 21:15', 1],
+        '光德': [0, '', '', 0],
+        '貞德': [24, '劉主任', '2026-12-27 11:30', 1],
+        '智德': [0, '', '', 0],
+        '謙德': [15, '王主任', '2026-12-26 09:45', 1],
+        '悌德': [0, '', '', 0],
+        '禮德': [29, '蔡主任', '2026-12-27 14:22', 1],
+        '和德': [0, '', '', 0],
+        '恭德': [0, '', '', 0],
+        '愛德': [33, '鄭主任', '2026-12-27 17:50', 2],
+        '正德': [21, '許主任', '2026-12-27 10:12', 1],
+        '博德': [0, '', '', 0],
+        '孝德': [27, '楊主任', '2026-12-26 20:30', 1],
+        '慈德': [35, '周主任', '2026-12-27 20:58', 2],
+        '聖樂團': [45, '聖樂團聯絡人', '2026-12-27 15:00', 1],
+        '合唱團': [30, '合唱團團長', '2026-12-27 18:45', 1],
+        '交響樂團': [52, '交響樂團指導', '2026-12-27 19:50', 2],
+        '崇華雙語學校': [12, '學校行政窗口', '2026-12-26 14:00', 1],
+        '建青班本部': [15, '陳致瑋', '2026-12-27 21:00', 1]
+      };
+      const units = [];
+      let grandTotal = 0, reportedCount = 0;
+      const categoryTotals = { '德別': 0, '表演單位': 0, '場地所有人': 0, '班本部': 0 };
+      Object.keys(sampleCounts).forEach(name => {
+        const category = ['聖樂團', '合唱團', '交響樂團'].includes(name)
+          ? '表演單位'
+          : (name === '崇華雙語學校' ? '場地所有人' : (name === '建青班本部' ? '班本部' : '德別'));
+        const [count, lastEditor, lastUpdated, boundCount] = sampleCounts[name];
+        if (count > 0 || lastUpdated) reportedCount++;
+        grandTotal += count;
+        categoryTotals[category] += count;
+        units.push({ category, name, count, lastEditor, lastUpdated, boundCount, canBindMore: boundCount < 2 });
+      });
+      return {
+        config: {
+          eventName: '丁未年建青新春活動大會',
+          eventDateText: '116 年 2 月 14 日（星期日）',
+          eventLocation: '崇華雙語學校',
+          eventAddress: '90841 屏東縣長治鄉新興路38號',
+          deadlineText: '116 年 1 月 31 日 23:59',
+          deadlineIso: '2027-01-31T23:59:59+08:00',
+          contactText: '建青班本部副輔導長 陳致瑋',
+          maxEmailsPerUnit: 2,
+          isClosed: false
+        },
+        schedule: [
+          { time: '07:30', item: '工作人員集合', place: '階梯廣場' },
+          { time: '08:00-08:30', item: '各德膳食組進場準備暨各德建青報到', place: '' },
+          { time: '08:30-08:40', item: '崇華跳繩', place: '階梯廣場' },
+          { time: '08:45-09:00', item: '大團拍', place: '階梯廣場' },
+          { time: '09:00-10:30', item: '闖關活動（5關）', place: '各關卡' },
+          { time: '10:30-10:40', item: '太鼓表演', place: '車棚' },
+          { time: '10:40-10:50', item: '前人/點傳師慈勉', place: '車棚' },
+          { time: '10:50-11:00', item: '舞蹈帶動', place: '車棚' },
+          { time: '11:00-13:00', item: '交響樂團/聖樂團/合唱團表演', place: '車棚' },
+          { time: '13:00-13:30', item: '活動結束/環境整理', place: '' }
+        ],
+        summary: {
+          grandTotal, reportedCount, totalUnits: units.length, categoryTotals,
+          fetchedAt: '預覽示範資料'
+        },
+        units
+      };
+    }
+
+    function loadData() {
+      if (!isGasEnv) {
+        document.getElementById('previewBanner').style.display = 'block';
+        renderAll(getMockPreviewData());
+        return;
+      }
+      google.script.run
+        .withSuccessHandler(renderAll)
+        .withFailureHandler(err => {
+          document.getElementById('unitWall').innerHTML =
+            `<div style="grid-column:1/-1; text-align:center; color:#991B1B; padding:24px;">讀取資料失敗：${escapeHtml(err.message)}</div>`;
+        })
+        .getPublicData();
+    }
+
+    function sendOtp(purpose) {
+      const isBind = purpose === 'BIND';
+      const unitName = document.getElementById(isBind ? 'bUnit' : 'uUnit').value;
+      const email = document.getElementById(isBind ? 'bEmail' : 'uEmail').value.trim();
+      const name = isBind ? document.getElementById('bName').value.trim() : '';
+      const alertId = isBind ? 'bindAlert' : 'updateAlert';
+      const btn = document.getElementById(isBind ? 'bSendOtpBtn' : 'uSendOtpBtn');
+
+      if (!unitName) return showAlert(alertId, '請先選擇單位／德別。', 'error');
+      if (isBind && !name) return showAlert(alertId, '請先輸入您的姓名或稱謂。', 'error');
+      if (!email) return showAlert(alertId, '請先輸入 Email。', 'error');
+
+      if (!isGasEnv) {
+        return showAlert(alertId, '【預覽模式】部署至 Google Apps Script 後，此處會實際寄送 6 碼驗證碼到 ' + email + '。', 'success');
+      }
+
+      btn.disabled = true;
+      btn.textContent = '寄送中...';
+      clearAlert(alertId);
+
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false;
+          btn.textContent = '寄送驗證碼';
+          showAlert(alertId, res.message, res.ok ? 'success' : 'error');
+        })
+        .withFailureHandler(err => {
+          btn.disabled = false;
+          btn.textContent = '寄送驗證碼';
+          showAlert(alertId, '系統錯誤：' + err.message, 'error');
+        })
+        .requestOtp({ purpose, unitName, email, name });
+    }
+
+    function handleBindSubmit(e) {
+      e.preventDefault();
+      const alertId = 'bindAlert';
+      if (!isGasEnv) {
+        showAlert(alertId, '【預覽模式】部署至 Google Apps Script 後即可完成真實綁定與寄送確認信。', 'success');
+        return false;
+      }
+      const unitName = document.getElementById('bUnit').value;
+      const name = document.getElementById('bName').value.trim();
+      const email = document.getElementById('bEmail').value.trim();
+      const otp = document.getElementById('bOtp').value.trim();
+      const btn = document.getElementById('bSubmitBtn');
+
+      btn.disabled = true;
+      btn.textContent = '驗證中...';
+      clearAlert(alertId);
+
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false;
+          btn.textContent = '確認完成綁定';
+          showAlert(alertId, res.message, res.ok ? 'success' : 'error');
+          if (res.ok) {
+            document.getElementById('bOtp').value = '';
+            if (res.data) renderAll(res.data);
+          }
+        })
+        .withFailureHandler(err => {
+          btn.disabled = false;
+          btn.textContent = '確認完成綁定';
+          showAlert(alertId, '系統錯誤：' + err.message, 'error');
+        })
+        .confirmBindEmail({ unitName, name, email, otp });
+      return false;
+    }
+
+    function handleUpdateSubmit(e) {
+      e.preventDefault();
+      const alertId = 'updateAlert';
+      if (!isGasEnv) {
+        showAlert(alertId, '【預覽模式】部署至 Google Apps Script 後即可更新人數並寄送確認信。', 'success');
+        return false;
+      }
+      const unitName = document.getElementById('uUnit').value;
+      const email = document.getElementById('uEmail').value.trim();
+      const headcount = document.getElementById('uCount').value;
+      const otp = document.getElementById('uOtp').value.trim();
+      const btn = document.getElementById('uSubmitBtn');
+
+      btn.disabled = true;
+      btn.textContent = '更新中...';
+      clearAlert(alertId);
+
+      google.script.run
+        .withSuccessHandler(res => {
+          btn.disabled = false;
+          btn.textContent = '確認更新人數';
+          showAlert(alertId, res.message, res.ok ? 'success' : 'error');
+          if (res.ok) {
+            document.getElementById('uOtp').value = '';
+            if (res.data) renderAll(res.data);
+          }
+        })
+        .withFailureHandler(err => {
+          btn.disabled = false;
+          btn.textContent = '確認更新人數';
+          showAlert(alertId, '系統錯誤：' + err.message, 'error');
+        })
+        .confirmUpdateCount({ unitName, email, headcount, otp });
+      return false;
+    }
+
+    loadData();
+  </script>
+</body>
+</html>
